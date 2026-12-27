@@ -10,6 +10,7 @@ dependencies = [
   "python-dotenv",
   "google-genai",
   "reportlab",
+  "pymupdf",
 ]
 
 [tool.vercel]
