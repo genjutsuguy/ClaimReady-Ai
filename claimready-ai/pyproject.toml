@@ -1,2 +1,16 @@
+[project]
+name = "claimready-ai"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "pydantic",
+    "python-dotenv",
+    "google-genai",
+    "reportlab"
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"
