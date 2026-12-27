@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClaimReady AI</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e0f2fe'/%3E%3Cpath d='M32 10L14 18v14c0 12.2 7.7 23.6 18 27 10.3-3.4 18-14.8 18-27V18L32 10z' fill='%23ffffff' stroke='%230077b6' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M24 33l5.5 5.5L41 26' fill='none' stroke='%230077b6' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="/static/styles.css?v=29" />
+</head>
+
+<body style="scroll-behavior: smooth;">
+    <!-- Executive Front Page with Bright Glowing Centered Logo & 4 Corner Cards -->
+    <section id="landing-portal" class="landing-portal">
+        <div class="landing-inner">
+            <div class="center-logo-stage">
+                <div class="logo-aura-wrap">
+                    <div class="logo-aura-ring" aria-hidden="true"></div>
+                    <div class="animated-logo-emblem" aria-hidden="true">
+                        <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                            <path class="logo-shield-path"
+                                d="M24 6L10 12.2v11.8c0 9.6 6 18.4 14 21.4 8-3 14-11.8 14-21.4V12.2L24 6z"
+                                stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"
+                                fill="rgba(224, 251, 252, 0.22)" />
+                            <path class="logo-check-path" d="M17.5 24.5l4.5 4.5 9-9.5" stroke="#caf0f8"
+                                stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="center-logo-title">ClaimReady <span>AI</span></h1>
+            </div>
+
+            <div class="corner-split-stage">
+                <!-- Top-Left (L): Login Insurer Desk -->
+                <button type="button" id="opt-login-insurer" class="portal-option-card corner-tl">
+                    <div class="portal-opt-top">
+                        <span class="portal-opt-num">L · Insurer Desk</span>
+                        <span class="pill-badge">Desk Auth</span>
+                    </div>
+                    <h2 class="portal-opt-title type-caret" data-type="Login Insurer Desk" data-delay="650"
+                        data-speed="48"></h2>
+                    <span class="portal-opt-cta type-caret" data-type="Open Desk Login →" data-delay="1450"
+                        data-speed="42"></span>
+                </button>
+
+                <!-- Top-Right (D): Operations Dashboard -->
+                <button type="button" id="opt-irdai-dashboard" class="portal-option-card corner-tr">
+                    <div class="portal-opt-top">
+                        <span class="portal-opt-num">D · Operations Dashboard</span>
+                        <span class="pill-badge">Live TAT &amp; Audit</span>
+                    </div>
+                    <h2 class="portal-opt-title type-caret" data-type="ClaimReady AI - Operations Dashboard"
+                        data-delay="950" data-speed="40"></h2>
+                    <span class="portal-opt-cta type-caret" data-type="Open Operations Dashboard →" data-delay="2150"
+                        data-speed="42"></span>
+                </button>
+
+                <!-- Bottom-Left (AI): AI Consultant -->
+                <button type="button" id="opt-ai-consultant" class="portal-option-card corner-bl">
+                    <div class="portal-opt-top">
+                        <span class="portal-opt-num">AI · Consultant</span>
+                        <span class="pill-badge">Instant Guidance</span>
+                    </div>
+                    <h2 class="portal-opt-title type-caret" data-type="AI Consultant" data-delay="1300" data-speed="50">
+                    </h2>
+                    <span class="portal-opt-cta type-caret" data-type="Consult AI Assistant →" data-delay="1950"
+                        data-speed="42"></span>
+                </button>
+
+                <!-- Bottom-Right (CR): Open ClaimReady AI Full Functionality -->
+                <button type="button" id="opt-open-claimready" class="portal-option-card corner-br featured">
+                    <div class="portal-opt-top">
+                        <span class="portal-opt-num">CR · Full Workspace</span>
+                        <span class="pill-badge">OCR + PDF Bounding</span>
+                    </div>
+                    <h2 class="portal-opt-title type-caret" data-type="Open ClaimReady AI" data-delay="1550"
+                        data-speed="48"></h2>
+                    <span class="portal-opt-cta type-caret" data-type="Launch ClaimReady AI →" data-delay="2350"
+                        data-speed="42"></span>
+                </button>
+            </div>
+
+            <!-- Inline Sub-Panels for L (Login) & AI (Consultant) -->
+            <div id="portal-subpanel-login" class="portal-subpanel hidden">
+                <div class="portal-subpanel-head">
+                    <div>
+                        <span class="step-tag">L · INSURER &amp; BILLING DESK LOGIN</span>
+                        <h3 style="margin:0;color:var(--ink-deep);">Sign In to Insurer / Hospital Desk</h3>
+                    </div>
+                    <button type="button" class="btn-xs portal-close-subpanel">✕ Close</button>
+                </div>
+                <div class="form-grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px;">
+                    <input type="text" id="desk-login-user"
+                        placeholder="Desk ID / Insurer Email (e.g. desk@claimready.ai)" />
+                    <input type="password" id="desk-login-pass" placeholder="Passcode / Token" />
+                    <select id="desk-login-role">
+                        <option value="Hospital Billing Desk">Hospital Billing Desk</option>
+                        <option value="TPA / Insurer Reviewer">TPA / Insurer Reviewer</option>
+                    </select>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <button type="button" id="btn-submit-desk-login" class="btn-primary">Sign In &amp; Continue</button>
+                    <button type="button" id="btn-login-to-workspace" class="btn-secondary">Enter Discharge
+                        Workspace</button>
+                </div>
+            </div>
+
+            <div id="portal-subpanel-consultant" class="portal-subpanel hidden">
+                <div class="portal-subpanel-head">
+                    <div>
+                        <span class="step-tag">AI · CLAIMREADY AI CONSULTANT</span>
+                        <h3 style="margin:0;color:var(--ink-deep);">Ask ClaimReady AI Consultant</h3>
+                    </div>
+                    <button type="button" class="btn-xs portal-close-subpanel">✕ Close</button>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <input type="text" id="consultant-question-input" style="flex:1;min-width:240px;"
+                        placeholder="Ask about missing discharge signature, name mismatch, or non-payable items..." />
+                    <button type="button" id="btn-ask-consultant" class="btn-primary">Get Guidance</button>
+                    <button type="button" id="btn-consultant-to-workspace" class="btn-secondary">Open Inspector
+                        →</button>
+                </div>
+                <div id="consultant-answer-box" class="consultant-reply-box">
+                    Tip: Select a topic or ask a question—for example, why unsigned discharge summaries or mismatched ID
+                    names delay cashless discharge.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         D · CLAIMREADY AI - OPERATIONS DASHBOARD (Settings & Quick Actions Removed)
+         ====================================================================== -->
+    <div id="irdai-hub-shell" class="ops-dashboard-shell hidden">
+        <!-- Top Navigation Bar -->
+        <header class="ops-topbar">
+            <div class="ops-topbar-inner">
+                <a href="#" id="btn-ops-brand-home" class="ops-brand" title="Back to Home Hub">
+                    <span class="ops-brand-badge" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                    </span>
+                    <span class="ops-brand-name">CRA-AI</span>
+                </a>
+
+                <nav class="ops-nav-links" aria-label="Operations Navigation">
+                    <button type="button" class="ops-nav-link active" data-ops-tab="dashboard">Dashboard</button>
+                    <button type="button" class="ops-nav-link" data-ops-tab="consultant">AI Consultant</button>
+                    <button type="button" class="ops-nav-link" data-ops-tab="audits">Audits</button>
+                </nav>
+
+                <button type="button" id="btn-irdai-home-hub" class="btn-xs ops-home-btn">← Home Hub</button>
+            </div>
+        </header>
+
+        <!-- Main Operations Dashboard Canvas -->
+        <main class="ops-dashboard-wrapper">
+            <h1 class="ops-page-title">ClaimReady AI - Operations Dashboard</h1>
+
+            <!-- KPI Cards Row -->
+            <section class="ops-kpi-grid" aria-label="Key Performance Indicators">
+                <article class="ops-card ops-kpi-card">
+                    <div class="ops-kpi-label">Total Claims Audited</div>
+                    <div class="ops-kpi-bottom">
+                        <div class="ops-kpi-value" id="ops-kpi-audited" data-target="12408" data-format="int">12,408
+                        </div>
+                        <span class="ops-pill-badge">+3.4% this week</span>
+                    </div>
+                </article>
+
+                <article class="ops-card ops-kpi-card">
+                    <div class="ops-kpi-label">Avg. Turnaround Time (TAT)</div>
+                    <div class="ops-kpi-bottom">
+                        <div class="ops-kpi-value"><span id="ops-kpi-tat" data-target="3.2" data-format="dec">3.2</span>
+                            Hrs</div>
+                        <span class="ops-pill-badge">+0.4h vs target</span>
+                    </div>
+                </article>
+
+                <article class="ops-card ops-kpi-card">
+                    <div class="ops-kpi-label">Rejection Rate</div>
+                    <div class="ops-kpi-bottom">
+                        <div class="ops-kpi-value"><span id="ops-kpi-rejection" data-target="14.2"
+                                data-format="dec">14.2</span>%</div>
+                        <span class="ops-pill-badge">-1.1% trend</span>
+                    </div>
+                </article>
+
+                <article class="ops-card ops-kpi-card">
+                    <div class="ops-kpi-label">IRDAI Compliance Index</div>
+                    <div class="ops-kpi-bottom">
+                        <div class="ops-kpi-value"><span id="ops-kpi-compliance" data-target="94.8"
+                                data-format="dec">94.8</span>%</div>
+                        <span class="ops-pill-badge">Within Limit</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Middle Analytics Row -->
+            <section class="ops-analytics-grid">
+                <!-- Claim Turnaround (TAT) Trends -->
+                <article class="ops-card ops-chart-card">
+                    <div class="ops-card-header">
+                        <h2 class="ops-card-title">Claim Turnaround (TAT) Trends</h2>
+                        <span id="ops-chart-tooltip" class="ops-chart-tooltip hidden"></span>
+                    </div>
+                    <div class="ops-tat-chart-container">
+                        <svg id="ops-tat-svg" viewBox="0 0 640 215" preserveAspectRatio="none" role="img"
+                            aria-label="Claim Turnaround TAT Trends Line Chart">
+                            <defs>
+                                <linearGradient id="opsTatAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+                                    <stop offset="70%" stop-color="#7dd3fc" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.02" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Horizontal Grid Lines & Y-Axis Labels -->
+                            <g class="ops-grid-lines">
+                                <text x="44" y="24" class="ops-axis-text ops-y-label">4.2 Hrs</text>
+                                <line x1="54" y1="20" x2="622" y2="20" />
+
+                                <text x="44" y="75" class="ops-axis-text ops-y-label">3.4 Hrs</text>
+                                <line x1="54" y1="71" x2="622" y2="71" />
+
+                                <text x="44" y="126" class="ops-axis-text ops-y-label">2.5 Hrs</text>
+                                <line x1="54" y1="122" x2="622" y2="122" />
+
+                                <text x="44" y="177" class="ops-axis-text ops-y-label">0 Hrs</text>
+                                <line x1="54" y1="173" x2="622" y2="173" class="ops-axis-base" />
+                            </g>
+
+                            <!-- Y-Axis Vertical Line -->
+                            <line x1="54" y1="18" x2="54" y2="173" class="ops-axis-base" />
+
+                            <!-- Area Fill & Animated Line Path -->
+                            <path id="ops-tat-area" fill="url(#opsTatAreaGradient)" opacity="0" />
+                            <path id="ops-tat-line" fill="none" stroke="#087299" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+
+                            <!-- Data Points & X-Axis Labels Container -->
+                            <g id="ops-tat-points"></g>
+                            <g id="ops-tat-x-labels"></g>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- Compliance Donut Chart -->
+                <article class="ops-card ops-compliance-card">
+                    <h2 class="ops-card-title ops-center-title">Compliance</h2>
+                    <div class="ops-donut-wrapper">
+                        <svg id="ops-compliance-svg" viewBox="0 0 250 215" role="img"
+                            aria-label="Compliance Breakdown Donut Chart">
+                            <defs>
+                                <linearGradient id="opsSegAudited" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#0a3b66" />
+                                    <stop offset="100%" stop-color="#196b9e" />
+                                </linearGradient>
+                                <linearGradient id="opsSegPendingLeft" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#bfe3f7" />
+                                    <stop offset="100%" stop-color="#e3f3fc" />
+                                </linearGradient>
+                                <linearGradient id="opsSegPendingTop" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#2282b5" />
+                                    <stop offset="100%" stop-color="#5bb5e0" />
+                                </linearGradient>
+                                <linearGradient id="opsSegFailed" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#051c38" />
+                                    <stop offset="100%" stop-color="#0c3463" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Donut Ring Group (animated via JS when dashboard opens) -->
+                            <g id="ops-donut-segments" transform="translate(125, 108)"></g>
+
+                            <!-- Callout Pointers & Labels -->
+                            <g class="ops-callout-group" data-segment="pending-top">
+                                <polyline points="103,64 93,49 84,49" fill="none" stroke="#1e293b" stroke-width="1.2" />
+                                <circle cx="84" cy="49" r="2.2" fill="#1e293b" />
+                                <text x="80" y="46" text-anchor="end" class="ops-donut-label">Pending</text>
+                                <text x="80" y="59" text-anchor="end" class="ops-donut-label">(20%)</text>
+                            </g>
+
+                            <g class="ops-callout-group" data-segment="failed">
+                                <polyline points="146,63 155,48 165,48" fill="none" stroke="#1e293b"
+                                    stroke-width="1.2" />
+                                <circle cx="165" cy="48" r="2.2" fill="#1e293b" />
+                                <text x="169" y="45" text-anchor="start" class="ops-donut-label">Failed</text>
+                                <text x="169" y="58" text-anchor="start" class="ops-donut-label">(24%)</text>
+                            </g>
+
+                            <g class="ops-callout-group" data-segment="pending-left">
+                                <polyline points="83,139 68,147 68,158" fill="none" stroke="#1e293b"
+                                    stroke-width="1.2" />
+                                <circle cx="68" cy="158" r="2.2" fill="#1e293b" />
+                                <text x="68" y="171" text-anchor="middle" class="ops-donut-label">Pending</text>
+                                <text x="68" y="184" text-anchor="middle" class="ops-donut-label">(20%)</text>
+                            </g>
+
+                            <g class="ops-callout-group" data-segment="audited">
+                                <polyline points="144,151 153,167 163,167" fill="none" stroke="#1e293b"
+                                    stroke-width="1.2" />
+                                <circle cx="163" cy="167" r="2.2" fill="#1e293b" />
+                                <text x="167" y="164" text-anchor="start" class="ops-donut-label">Audited</text>
+                                <text x="167" y="177" text-anchor="start" class="ops-donut-label">(56%)</text>
+                            </g>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- Recent Activity Log -->
+                <article class="ops-card ops-activity-card">
+                    <h2 class="ops-card-title">Recent Activity Log</h2>
+                    <ul id="ops-activity-list" class="ops-activity-list">
+                        <li class="ops-activity-item">
+                            <span class="ops-activity-dot dot-navy"></span>
+                            <div class="ops-activity-content">
+                                <div class="ops-activity-title">Claim #8294 Audited - Pass</div>
+                                <div class="ops-activity-time">10m ago</div>
+                            </div>
+                        </li>
+                        <li class="ops-activity-item">
+                            <span class="ops-activity-dot dot-cyan"></span>
+                            <div class="ops-activity-content">
+                                <div class="ops-activity-title">Discharge TAT Alert on Claim #9291</div>
+                                <div class="ops-activity-time">24m ago</div>
+                            </div>
+                        </li>
+                        <li class="ops-activity-item">
+                            <span class="ops-activity-dot dot-ice"></span>
+                            <div class="ops-activity-content">
+                                <div class="ops-activity-title">New Audit Batch Uploaded</div>
+                                <div class="ops-activity-time">1h ago</div>
+                            </div>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- Bottom Row: Full-Width Flagged Claims Table -->
+            <section class="ops-bottom-grid">
+                <!-- Recent Flagged Claims Audit -->
+                <article class="ops-card ops-table-card">
+                    <div class="ops-table-header-bar">
+                        <h2 class="ops-card-title">Recent Flagged Claims Audit</h2>
+                        <div class="ops-search-box">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="text" id="ops-claims-search" placeholder="Search/Filtering"
+                                aria-label="Search or filter claims" />
+                        </div>
+                    </div>
+
+                    <div class="ops-table-responsive">
+                        <table class="ops-claims-table" id="ops-claims-table">
+                            <thead>
+                                <tr>
+                                    <th>Claim ID</th>
+                                    <th>Provider</th>
+                                    <th>Discharge TAT</th>
+                                    <th>Disallowed Amount</th>
+                                    <th>Audit Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ops-claims-tbody">
+                                <tr>
+                                    <td class="ops-claim-id">CLM-9042</td>
+                                    <td>Indraprastha Care</td>
+                                    <td>4.2 Hrs (High)</td>
+                                    <td>&#8377;1,20,000</td>
+                                    <td><span class="ops-status-pill status-flagged">Flagged</span></td>
+                                    <td><button type="button" class="ops-action-link"
+                                            data-claim="CLM-9042">Review</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="ops-claim-id">CLM-9041</td>
+                                    <td>Apex Metro</td>
+                                    <td>2.5 Hrs</td>
+                                    <td>&#8377;0</td>
+                                    <td><span class="ops-status-pill status-passed">Passed</span></td>
+                                    <td><button type="button" class="ops-action-link"
+                                            data-claim="CLM-9041">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <!-- Main Full Application Shell (CR · Full Workspace) -->
+    <div id="claimready-app-shell" class="app-shell hidden">
+        <!-- Left Navigation Sidebar -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand-box">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="M9 12l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>ClaimReady AI</h1>
+                        <p>Hospital Discharge Helper</p>
+                    </div>
+                </div>
+
+                <nav class="side-nav" style="margin-top: 14px;">
+                    <a href="#/patients" class="nav-item active" data-nav>
+                        <span>1. Patients &amp; Upload</span>
+                    </a>
+                    <a href="#/missing-papers" class="nav-item" data-nav>
+                        <span>2. Missing Papers</span>
+                        <span class="nav-badge" id="nav-flag-count">0</span>
+                    </a>
+                    <a href="#/hospital-bill" class="nav-item" data-nav>
+                        <span>3. Hospital Bill List</span>
+                    </a>
+                    <a href="#/finish" class="nav-item" data-nav>
+                        <span>4. Finish &amp; Download</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-sla-card">
+                <div class="sla-title">3-Hour Discharge Rule</div>
+                <p>
+                    Insurance companies must reply within 3 hours. Fix any red warning here first so the patient goes
+                    home on time.
+                </p>
+            </div>
+
+            <div class="sidebar-footer">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="clerk-avatar">BD</div>
+                    <div>
+                        <div class="clerk-name">BILLING DESK</div>
+                    </div>
+                </div>
+                <button type="button" id="btn-back-to-portal" class="btn-xs" style="width:100%;">← Home Hub (4
+                    Options)</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace" style="scroll-behavior: smooth;">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="hero-mini">
+                        <div class="pulse-badge">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.4">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>Hello, Discharge Desk!</strong>
+                            <small>Check patient papers in 10 seconds before sending to insurance.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <select id="synthetic-select" aria-label="Select Patient"></select>
+                    <button type="button" id="btn-load-synthetic" class="btn-secondary">Open Patient</button>
+                    <button type="button" id="btn-hero-demo" class="btn-hero">▶ Check Demo Patient (Mr. Sharma)</button>
+                </div>
+            </header>
+
+            <!-- Step 1 & Live Status Grid -->
+            <section class="top-grid" id="sec-upload">
+                <!-- Left Card: Patients & Upload -->
+                <div class="card">
+                    <div class="ward-queue-box">
+                        <div class="wq-header">
+                            <span class="wq-title">TODAY'S DISCHARGES</span>
+                            <span class="pill-badge">3-Hr Timer On</span>
+                        </div>
+                        <h3 style="margin: 0 0 10px; font-size: 1.12rem; font-weight: 800; color: var(--ink-deep);">
+                            Patients Going Home Today</h3>
+                        <div class="queue-list" id="ward-queue-list"></div>
+                    </div>
+
+                    <span class="step-tag">UPLOAD NEW PATIENT</span>
+                    <h3 style="margin: 0 0 10px; font-size: 1.12rem; font-weight: 800; color: var(--ink-deep);">Check
+                        Patient Papers</h3>
+
+                    <div class="tpa-group">
+                        <div class="segmented" id="tpa-selector">
+                            <button type="button" class="seg-btn active" data-tpa="Medi Assist">Medi Assist</button>
+                            <button type="button" class="seg-btn" data-tpa="Vidal">Vidal</button>
+                            <button type="button" class="seg-btn" data-tpa="MDIndia">MDIndia</button>
+                            <button type="button" class="seg-btn" data-tpa="Other">Other</button>
+                        </div>
+                    </div>
+
+                    <div class="dropzone">
+                        <div class="file-label">
+                            <strong>Click here to pick PDFs or photos</strong>
+                            <span>Discharge Summary, Final Bill, Test Reports &amp; Patient ID Card</span>
+                        </div>
+                        <div id="multi-upload-box"
+                            style="border: 1.5px dashed #90e0ef; border-radius: 10px; padding: 14px; background: #ffffff; cursor: pointer;">
+                            <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg" multiple class="hidden" />
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                                <span id="file-list-label"
+                                    style="font-weight: 700; color: #0b2545; font-size: 0.88rem;">
+                                    No papers attached yet
+                                </span>
+                                <button type="button" id="btn-add-more-files"
+                                    style="padding: 8px 14px; border-radius: 8px; border: 1px solid #bae2f6; background: #e3f5fc; color: #0077b6; font-weight: 700; cursor: pointer; font-size: 0.84rem;">
+                                    + Add PDF / Bill / Report
+                                </button>
+                            </div>
+                            <div id="staged-files-list"
+                                style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;"></div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-upload-audit" class="btn-primary large">Check These Papers
+                        Now</button>
+                </div>
+
+                <!-- Right Card: Live Audit Tracker & KPIs -->
+                <div class="card">
+                    <div class="live-tracker-card">
+                        <div class="tracker-head">
+                            <div>
+                                <h4 id="live-status-title">Ready to check patient papers</h4>
+                                <p id="live-status-desc">Pick a patient on the left or upload new hospital files.</p>
+                            </div>
+                            <span class="case-chip" id="ctx-case">Patient</span>
+                        </div>
+
+                        <div class="pipeline-steps">
+                            <div class="p-step done" id="step-1-box">
+                                <span class="p-num">1</span>
+                                <div>
+                                    <strong>Read &amp; Hide IDs</strong>
+                                    <small>Keeps phone &amp; personal IDs safe</small>
+                                </div>
+                            </div>
+                            <div class="p-step" id="step-2-box">
+                                <span class="p-num">2</span>
+                                <div>
+                                    <strong>Find Missing Papers</strong>
+                                    <small>Checks reports, names &amp; bills</small>
+                                </div>
+                            </div>
+                            <div class="p-step" id="step-3-box">
+                                <span class="p-num">3</span>
+                                <div>
+                                    <strong>Ready to Fix</strong>
+                                    <small>Writes quick reply notes</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-row">
+                        <div class="kpi-box">
+                            <div class="kpi-label">Paperwork Score</div>
+                            <div class="kpi-score-row">
+                                <span class="kpi-big" id="score-value">-- / 100</span>
+                                <span class="kpi-badge REVIEW_REQUIRED" id="risk-badge">Checking</span>
+                            </div>
+                            <div class="kpi-sub" id="score-headline">Waiting for patient file...</div>
+                        </div>
+
+                        <div class="kpi-box">
+                            <div class="kpi-label">Total Hospital Bill (<span id="ctx-tpa">Medi Assist</span>)</div>
+                            <div class="kpi-score-row">
+                                <span class="kpi-big" id="ctx-amount">₹0</span>
+                                <span class="pill-badge" id="ctx-files">0 Files</span>
+                            </div>
+                            <div class="kpi-sub"><span id="ctx-diag">Inpatient Care</span> · Wait: <strong
+                                    id="tat-value">--</strong></div>
+                        </div>
+                    </div>
+
+                    <span class="step-tag">WHO PAYS HOW MUCH</span>
+                    <h3 style="margin: 0 0 10px; font-size: 1.04rem; font-weight: 800; color: var(--ink-deep);">
+                        Insurance vs. Patient Bill Split</h3>
+                    <div class="money-strip">
+                        <div>
+                            <span>Insurance Pays (Approx.)</span>
+                            <strong class="ok" id="est-insurer-pay">₹0</strong>
+                        </div>
+                        <div>
+                            <span>Not Covered (Gloves/Kits)</span>
+                            <strong class="warn" id="est-non-payable">₹0</strong>
+                        </div>
+                        <div>
+                            <span>Policy Share / Room Diff.</span>
+                            <strong id="est-copay">₹0</strong>
+                        </div>
+                        <div>
+                            <span>Patient Pays at Counter</span>
+                            <strong class="warn" id="est-patient-pay">₹0</strong>
+                        </div>
+                    </div>
+                    <div class="kpi-sub" id="irdai-status" style="margin-top: 8px; font-weight: 700;"></div>
+                </div>
+            </section>
+
+            <!-- Step 2: Split-Screen Visual Inspector -->
+            <section class="card" id="sec-problems">
+                <div class="card-head">
+                    <div>
+                        <span class="step-tag">STEP 2 · FIX MISSING ITEMS</span>
+                        <h3>Things That Could Delay Discharge</h3>
+                        <p class="subtext">Click any red box on the left to see where the mistake is on the paper on the
+                            right.</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" id="btn-toggle-trace" class="btn-secondary">Show Checks Done ▾</button>
+                        <button type="button" id="btn-autofill-fixes" class="btn-accent">Fix Everything (Quick
+                            Demo)</button>
+                    </div>
+                </div>
+
+                <div id="neuro-trace-drawer" class="rule-drawer hidden">
+                    <div class="rule-drawer-head">
+                        <strong>Automated Insurance Checks</strong>
+                        <button type="button" id="btn-toggle-raw-trace" class="btn-xs">View JSON Proof</button>
+                    </div>
+                    <div class="rule-matrix-pills" id="rule-matrix-pills"></div>
+                    <pre id="raw-symbolic-proof" class="code-proof hidden"></pre>
+                </div>
+
+                <div class="split-workbench">
+                    <div>
+                        <div class="issue-list" id="violations-container"></div>
+
+                        <div class="fix-panel hidden" id="fix-controls">
+                            <h4>Update Details Manually</h4>
+                            <div class="form-grid">
+                                <input type="text" id="fix-onset"
+                                    placeholder="How many days of fever/pain? (e.g. 4 days)" />
+                                <input type="text" id="fix-comorbidities"
+                                    placeholder="Any old illness? (e.g. Sugar / BP for 5 yrs)" />
+                            </div>
+                            <div class="check-row">
+                                <label class="check-label">
+                                    <input type="checkbox" id="fix-identity" /> Name Matches ID Card
+                                </label>
+                                <label class="check-label">
+                                    <input type="checkbox" id="fix-xray" /> Missing Report Attached
+                                </label>
+                            </div>
+                            <button type="button" id="btn-recalculate" class="btn-primary">Save &amp; Recheck</button>
+                        </div>
+                    </div>
+
+                    <div class="pdf-viewer-pane">
+                        <div class="pdf-toolbar">
+                            <div class="doc-tabs" id="pdf-doc-tabs"></div>
+                            <div class="pdf-page-indicator" id="pdf-page-indicator">discharge_summary.pdf · Page 1</div>
+                        </div>
+                        <div class="pdf-stage" id="pdf-stage" style="scroll-behavior: smooth;">
+                            <div class="pdf-scroll-inner" id="pdf-scroll-inner">
+                                <canvas id="pdf-canvas"></canvas>
+                                <div id="pdf-fallback-sheet" class="fallback-sheet hidden"></div>
+                                <div id="bbox-overlay" class="bbox-highlight hidden">
+                                    <span class="bbox-tag" id="bbox-label">CHECK THIS ITEM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Hospital Bill List -->
+            <section class="card" id="sec-summary">
+                <div class="card-head">
+                    <div>
+                        <span class="step-tag">STEP 3 · HOSPITAL BILL LIST</span>
+                        <h3>Patient Details &amp; Itemized Bill Check</h3>
+                        <p class="subtext">Verify billed lab tests and scans have doctor-signed reports attached.</p>
+                    </div>
+                </div>
+                <div id="clinical-summary-grid"></div>
+            </section>
+
+            <!-- Step 4: Finish & Download -->
+            <section class="card" id="sec-signoff">
+                <div class="card-head">
+                    <div>
+                        <span class="step-tag">STEP 4 · FINISH &amp; DOWNLOAD</span>
+                        <h3>Final Desk Sign-Off &amp; Insurance Packet</h3>
+                        <p class="subtext">Privacy protection active: personal IDs are masked before external sharing.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="privacy-pills">
+                    <span class="p-pill">Gov IDs Masked: <strong id="mask-aadhaar">1</strong></span>
+                    <span class="p-pill">Phone Numbers Hidden: <strong id="mask-phone">2</strong></span>
+                    <span class="p-pill">Protected Identifiers: <strong id="mask-names">2</strong></span>
+                </div>
+
+                <div class="approval-row">
+                    <label class="check-label">
+                        <input type="checkbox" id="clerk-confirm" /> I confirm all discharge papers &amp; reports are
+                        verified
+                    </label>
+                    <input type="text" id="clerk-id" value="BILLING-DESK-01" style="max-width: 220px;" />
+                </div>
+
+                <div class="export-bar">
+                    <button type="button" id="btn-approve" class="btn-primary" disabled>Confirm &amp; Lock File</button>
+                    <button type="button" id="btn-export-pdf" class="btn-secondary" disabled>Download Cover
+                        Sheet</button>
+                </div>
+
+                <div id="approval-banner" class="approval-banner hidden"></div>
+
+                <div style="margin-top: 18px;">
+                    <h4 style="margin: 0 0 8px;">Desk Activity Log</h4>
+                    <div class="timeline-list" id="audit-log-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Fix Draft Modal -->
+    <div id="fix-draft-modal" class="modal-backdrop hidden">
+        <div class="modal-card" style="scroll-behavior: smooth;">
+            <div class="modal-header">
+                <h3 id="draft-modal-title">Fix Missing Item</h3>
+                <button type="button" id="btn-close-fix-modal" class="btn-xs">✕ Close</button>
+            </div>
+
+            <div class="magic-link-card">
+                <div class="magic-title">10-Second WhatsApp Reply-Code Approval</div>
+                <p class="magic-desc">Send on WhatsApp — doctor simply replies with this 2-word approval code (no link
+                    needed):</p>
+                <div class="magic-url-box mono" id="doctor-reply-code-box"
+                    style="font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px;">APPROVE 4829</div>
+                <div class="draft-actions">
+                    <button type="button" id="btn-simulate-doctor-reply" class="btn-primary">Simulate Doctor
+                        Reply</button>
+                    <button type="button" id="btn-copy-reply-code" class="btn-secondary">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="draft-section">
+                <div class="draft-head">
+                    <strong>WhatsApp Message to Department / Doctor</strong>
+                    <button type="button" id="btn-copy-whatsapp" class="btn-xs">Copy</button>
+                </div>
+                <textarea id="draft-whatsapp-text" rows="5" class="draft-box"></textarea>
+            </div>
+
+            <div class="draft-section">
+                <div class="draft-head">
+                    <strong>Insurance Clarification Cover Note</strong>
+                    <button type="button" id="btn-copy-covernote" class="btn-xs">Copy</button>
+                </div>
+                <textarea id="draft-covernote-text" rows="4" class="draft-box"></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="btn-launch-whatsapp" class="btn-secondary">Send on WhatsApp</button>
+                <button type="button" id="btn-launch-email" class="btn-secondary">Send Email</button>
+                <button type="button" id="btn-apply-draft-fix" class="btn-primary">Mark as Fixed Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/app.js?v=29"></script>
+    <script>
+        (function () {
+            const portal = document.getElementById("landing-portal");
+            const appShell = document.getElementById("claimready-app-shell");
+            const irdaiShell = document.getElementById("irdai-hub-shell");
+            const subLogin = document.getElementById("portal-subpanel-login");
+            const subConsultant = document.getElementById("portal-subpanel-consultant");
+
+            function runTypewriterEffect() {
+                const targets = Array.from(document.querySelectorAll("[data-type]"));
+                targets.forEach((el) => {
+                    const fullText = el.getAttribute("data-type") || "";
+                    const delay = Number(el.getAttribute("data-delay") || 0);
+                    const speed = Number(el.getAttribute("data-speed") || 35);
+                    el.textContent = "";
+                    el.classList.remove("type-done");
+
+                    setTimeout(() => {
+                        let i = 0;
+                        const timer = setInterval(() => {
+                            i += 1;
+                            el.textContent = fullText.slice(0, i);
+                            if (i >= fullText.length) {
+                                clearInterval(timer);
+                                setTimeout(() => el.classList.add("type-done"), 350);
+                            }
+                        }, speed);
+                    }, delay);
+                });
+            }
+
+            runTypewriterEffect();
+
+            function showSubpanel(target) {
+                [subLogin, subConsultant].forEach((p) => {
+                    if (!p) return;
+                    p.classList.toggle("hidden", p !== target);
+                });
+                if (target) {
+                    target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+            }
+
+            function enterClaimReadyWorkspace(initialRoute = "#/patients") {
+                if (portal) portal.classList.add("hidden");
+                if (irdaiShell) irdaiShell.classList.add("hidden");
+                if (appShell) appShell.classList.remove("hidden");
+                if (typeof window.claimReadyShowRoute === "function") {
+                    window.claimReadyShowRoute(initialRoute, true);
+                }
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function enterOperationsDashboard() {
+                if (portal) portal.classList.add("hidden");
+                if (appShell) appShell.classList.add("hidden");
+                if (irdaiShell) irdaiShell.classList.remove("hidden");
+                if (typeof window.renderOperationsDashboard === "function") {
+                    window.renderOperationsDashboard();
+                }
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function returnToLandingPortal() {
+                if (appShell) appShell.classList.add("hidden");
+                if (irdaiShell) irdaiShell.classList.add("hidden");
+                if (portal) portal.classList.remove("hidden");
+                runTypewriterEffect();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            document.getElementById("opt-login-insurer")?.addEventListener("click", () => showSubpanel(subLogin));
+            document.getElementById("opt-irdai-dashboard")?.addEventListener("click", enterOperationsDashboard);
+            document.getElementById("opt-ai-consultant")?.addEventListener("click", () => showSubpanel(subConsultant));
+            document.getElementById("opt-open-claimready")?.addEventListener("click", () => enterClaimReadyWorkspace("#/patients"));
+            document.getElementById("btn-back-to-portal")?.addEventListener("click", returnToLandingPortal);
+            document.getElementById("btn-irdai-home-hub")?.addEventListener("click", returnToLandingPortal);
+            document.getElementById("btn-ops-brand-home")?.addEventListener("click", (e) => {
+                e.preventDefault();
+                returnToLandingPortal();
+            });
+
+            document.querySelectorAll(".portal-close-subpanel").forEach((btn) => {
+                btn.addEventListener("click", () => showSubpanel(null));
+            });
+
+            document.getElementById("btn-submit-desk-login")?.addEventListener("click", () => {
+                const user = (document.getElementById("desk-login-user")?.value || "").trim() || "BILLING-DESK-01";
+                const role = document.getElementById("desk-login-role")?.value || "Hospital Billing Desk";
+                const clerkInput = document.getElementById("clerk-id");
+                if (clerkInput) clerkInput.value = user;
+                const toast = document.getElementById("toast");
+                if (toast) {
+                    toast.textContent = `Signed in as ${user} (${role})`;
+                    toast.classList.remove("hidden");
+                    setTimeout(() => toast.classList.add("hidden"), 2600);
+                }
+                enterClaimReadyWorkspace("#/patients");
+            });
+
+            document.getElementById("btn-login-to-workspace")?.addEventListener("click", () => enterClaimReadyWorkspace("#/patients"));
+            document.getElementById("btn-consultant-to-workspace")?.addEventListener("click", () => enterClaimReadyWorkspace("#/missing-papers"));
+
+            document.getElementById("btn-ask-consultant")?.addEventListener("click", () => {
+                const q = (document.getElementById("consultant-question-input")?.value || "").trim().toLowerCase();
+                const box = document.getElementById("consultant-answer-box");
+                if (!box) return;
+                if (q.includes("sign")) {
+                    box.textContent = "Missing Doctor Signature: Add the treating doctor's registration number, signature, and hospital seal on the final discharge summary before insurer submission.";
+                } else if (q.includes("name") || q.includes("id")) {
+                    box.textContent = "Patient Name / ID Mismatch: Verify spelling and initials across the patient ID card, policy card, and discharge summary—or attach supporting identity verification.";
+                } else if (q.includes("bill") || q.includes("non-payable") || q.includes("glove")) {
+                    box.textContent = "Itemized Bill & Non-Payables: Separate consumables/gloves/kits from covered treatment charges and attach signed diagnostic reports for every billed lab or scan.";
+                } else {
+                    box.textContent = "ClaimReady AI Consultant: Check Step 2 (Missing Papers) to inspect OCR bounding boxes on the PDF, resolve any name/signature/report flags, and lock the packet in Step 4.";
+                }
+            });
+
+            /* ==========================================================================
+               OPERATIONS DASHBOARD — Animated Line Plotter & Donut Chart
+               ========================================================================== */
+            function showOpsToast(message) {
+                const toast = document.getElementById("toast");
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.remove("hidden");
+                clearTimeout(window.__opsToastTimer);
+                window.__opsToastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+            }
+
+            function animateOpsKpis() {
+                document.querySelectorAll("#irdai-hub-shell [data-target]").forEach((el) => {
+                    const target = parseFloat(el.dataset.target);
+                    const format = el.dataset.format;
+                    const duration = 950;
+                    const startTime = performance.now();
+
+                    function step(now) {
+                        const progress = Math.min((now - startTime) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = target * eased;
+                        el.textContent = format === "int"
+                            ? Math.round(current).toLocaleString("en-US")
+                            : current.toFixed(1);
+                        if (progress < 1) requestAnimationFrame(step);
+                    }
+                    requestAnimationFrame(step);
+                });
+            }
+
+            function renderAndAnimateTatChart() {
+                const tatData = [
+                    { day: "Mon", hrs: 3.4, x: 54, y: 71 },
+                    { day: "Tue", hrs: 2.5, x: 148, y: 122 },
+                    { day: "Wed", hrs: 3.4, x: 243, y: 71 },
+                    { day: "Tux", hrs: 2.5, x: 338, y: 122 },
+                    { day: "Wed", hrs: 3.6, x: 432, y: 60 },
+                    { day: "Thu", hrs: 1.6, x: 527, y: 152 },
+                    { day: "Fri", hrs: 4.0, x: 622, y: 34 }
+                ];
+
+                const linePath = document.getElementById("ops-tat-line");
+                const areaPath = document.getElementById("ops-tat-area");
+                const pointsGroup = document.getElementById("ops-tat-points");
+                const xLabelsGroup = document.getElementById("ops-tat-x-labels");
+                const tooltip = document.getElementById("ops-chart-tooltip");
+                if (!linePath || !areaPath || !pointsGroup || !xLabelsGroup) return;
+
+                pointsGroup.innerHTML = "";
+                xLabelsGroup.innerHTML = "";
+
+                let d = `M ${tatData[0].x} ${tatData[0].y}`;
+                for (let i = 0; i < tatData.length - 1; i++) {
+                    const p0 = tatData[i];
+                    const p1 = tatData[i + 1];
+                    const cx1 = p0.x + (p1.x - p0.x) * 0.45;
+                    const cy1 = p0.y;
+                    const cx2 = p0.x + (p1.x - p0.x) * 0.55;
+                    const cy2 = p1.y;
+                    d += ` C ${cx1} ${cy1}, ${cx2} ${cy2}, ${p1.x} ${p1.y}`;
+                }
+                const areaD = `${d} L ${tatData[tatData.length - 1].x} 173 L ${tatData[0].x} 173 Z`;
+
+                linePath.setAttribute("d", d);
+                areaPath.setAttribute("d", areaD);
+
+                linePath.style.transition = "none";
+                areaPath.style.transition = "none";
+                areaPath.style.opacity = "0";
+
+                const totalLen = linePath.getTotalLength();
+                linePath.style.strokeDasharray = `${totalLen}`;
+                linePath.style.strokeDashoffset = `${totalLen}`;
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        linePath.style.transition = "stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1)";
+                        linePath.style.strokeDashoffset = "0";
+                        areaPath.style.transition = "opacity 0.95s ease 0.3s";
+                        areaPath.style.opacity = "1";
+                    });
+                });
+
+                tatData.forEach((pt, idx) => {
+                    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    label.setAttribute("x", pt.x);
+                    label.setAttribute("y", 196);
+                    label.setAttribute("class", "ops-axis-text ops-x-label");
+                    label.textContent = pt.day;
+                    xLabelsGroup.appendChild(label);
+
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("cx", pt.x);
+                    circle.setAttribute("cy", pt.y);
+                    circle.setAttribute("r", "4");
+                    circle.setAttribute("class", "ops-tat-point");
+                    circle.style.opacity = "0";
+                    circle.style.transition = `opacity 0.35s ease ${0.14 * idx}s`;
+
+                    circle.addEventListener("mouseenter", () => {
+                        if (!tooltip) return;
+                        tooltip.classList.remove("hidden");
+                        tooltip.textContent = `${pt.day}: ${pt.hrs.toFixed(1)} Hrs Avg TAT`;
+                    });
+                    circle.addEventListener("mouseleave", () => {
+                        if (tooltip) tooltip.classList.add("hidden");
+                    });
+
+                    pointsGroup.appendChild(circle);
+                    requestAnimationFrame(() => {
+                        circle.style.opacity = "1";
+                    });
+                });
+            }
+
+            function renderAndAnimateComplianceDonut() {
+                const donutContainer = document.getElementById("ops-donut-segments");
+                if (!donutContainer) return;
+                donutContainer.innerHTML = "";
+
+                const segments = [
+                    { id: "failed", startDeg: 0, endDeg: 86.4, fill: "url(#opsSegFailed)" },
+                    { id: "audited", startDeg: 86.4, endDeg: 224, fill: "url(#opsSegAudited)" },
+                    { id: "pending-left", startDeg: 224, endDeg: 296, fill: "url(#opsSegPendingLeft)" },
+                    { id: "pending-top", startDeg: 296, endDeg: 360, fill: "url(#opsSegPendingTop)" }
+                ];
+
+                function polarToCartesian(cx, cy, r, angleInDegrees) {
+                    const rad = ((angleInDegrees - 90) * Math.PI) / 180.0;
+                    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+                }
+
+                function describeDonutArc(x, y, outerR, innerR, startAngle, endAngle) {
+                    const startOuter = polarToCartesian(x, y, outerR, endAngle);
+                    const endOuter = polarToCartesian(x, y, outerR, startAngle);
+                    const startInner = polarToCartesian(x, y, innerR, endAngle);
+                    const endInner = polarToCartesian(x, y, innerR, startAngle);
+                    const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+                    return [
+                        "M", startOuter.x, startOuter.y,
+                        "A", outerR, outerR, 0, largeArcFlag, 0, endOuter.x, endOuter.y,
+                        "L", endInner.x, endInner.y,
+                        "A", innerR, innerR, 0, largeArcFlag, 1, startInner.x, startInner.y,
+                        "Z"
+                    ].join(" ");
+                }
+
+                segments.forEach((seg, index) => {
+                    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    path.setAttribute("d", describeDonutArc(0, 0, 50, 29, seg.startDeg, seg.endDeg));
+                    path.setAttribute("fill", seg.fill);
+                    path.setAttribute("stroke", "#ffffff");
+                    path.setAttribute("stroke-width", "1.4");
+                    path.setAttribute("class", "ops-donut-segment");
+                    path.dataset.segment = seg.id;
+                    path.style.opacity = "0";
+                    path.style.transform = "scale(0.84)";
+                    path.style.transition = `opacity 0.55s ease ${index * 0.16}s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.16}s`;
+
+                    donutContainer.appendChild(path);
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            path.style.opacity = "1";
+                            path.style.transform = "scale(1)";
+                        });
+                    });
+                });
+            }
+
+            window.renderOperationsDashboard = function () {
+                animateOpsKpis();
+                renderAndAnimateTatChart();
+                renderAndAnimateComplianceDonut();
+            };
+
+            // Search / Filtering on Recent Flagged Claims Audit Table
+            document.getElementById("ops-claims-search")?.addEventListener("input", (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                document.querySelectorAll("#ops-claims-tbody tr").forEach((row) => {
+                    row.style.display = row.textContent.toLowerCase().includes(term) ? "" : "none";
+                });
+            });
+
+            document.getElementById("ops-claims-tbody")?.addEventListener("click", (e) => {
+                const btn = e.target.closest(".ops-action-link");
+                if (btn) {
+                    enterClaimReadyWorkspace("#/missing-papers");
+                    showOpsToast(`Loaded ${btn.dataset.claim} into ClaimReady AI Inspector`);
+                }
+            });
+
+            document.querySelectorAll(".ops-nav-link").forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    document.querySelectorAll(".ops-nav-link").forEach((t) => t.classList.remove("active"));
+                    tab.classList.add("active");
+                    const targetTab = tab.dataset.opsTab;
+                    if (targetTab === "consultant") {
+                        returnToLandingPortal();
+                        showSubpanel(subConsultant);
+                    } else if (targetTab === "audits") {
+                        enterClaimReadyWorkspace("#/patients");
+                    } else {
+                        window.renderOperationsDashboard();
+                    }
+                });
+            });
+
+            /* ==========================================================================
+               ClaimReady AI 4-Step Workspace Router
+               ========================================================================== */
+            const ROUTES = [
+                { hash: "#/patients", anchorId: "ward-queue-list", nextHash: "#/missing-papers", nextText: "Next: 2. Missing Papers →" },
+                { hash: "#/missing-papers", anchorId: "violations-container", nextHash: "#/hospital-bill", nextText: "Next: 3. Hospital Bill List →" },
+                { hash: "#/hospital-bill", anchorId: "clinical-summary-grid", nextHash: "#/finish", nextText: "Next: 4. Finish & Download →" },
+                { hash: "#/finish", anchorId: "btn-export-pdf", nextHash: "#/patients", nextText: "← Back to 1. Patients & Upload" }
+            ];
+
+            const css = document.createElement("style");
+            css.textContent = `
+    html, body, .main-workspace, .pdf-stage, .modal-card {
+      scroll-behavior: smooth !important;
+      overscroll-behavior: contain;
+    }
+    .step-page-hidden { display: none !important; }
+    .step-page-visible { display: block !important; animation: fadeStepSmooth 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes fadeStepSmooth {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+  `;
+            document.head.appendChild(css);
+
+            function smoothScrollTop(container) {
+                if (container && typeof container.scrollTo === "function") {
+                    container.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (container) {
+                    container.scrollTop = 0;
+                }
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function getStepBlocks() {
+                const sidebar = document.querySelector("aside.sidebar") || document.querySelector(".sidebar");
+                const mainArea = sidebar ? sidebar.nextElementSibling : document.querySelector("main") || document.body;
+
+                const findDirectChild = (el) => {
+                    if (!el || !mainArea.contains(el)) return null;
+                    let node = el;
+                    while (node.parentElement && node.parentElement !== mainArea) {
+                        node = node.parentElement;
+                    }
+                    return node !== mainArea ? node : null;
+                };
+
+                const blocks = ROUTES.map((r) => findDirectChild(document.getElementById(r.anchorId)));
+                const children = Array.from(mainArea.children).filter(
+                    (el) => !["SCRIPT", "STYLE"].includes(el.tagName) && !el.classList.contains("modal-backdrop") && !el.id.includes("modal")
+                );
+
+                const topBars = [];
+                for (const ch of children) {
+                    if (blocks.includes(ch)) break;
+                    topBars.push(ch);
+                }
+
+                return { mainArea, children, blocks, topBars };
+            }
+
+            function addNextPrevButtons(blocks) {
+                blocks.forEach((block, i) => {
+                    if (!block || block.querySelector(".step-route-nav-bar")) return;
+                    const bar = document.createElement("div");
+                    bar.className = "step-route-nav-bar";
+                    bar.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid #d6eaf6;";
+                    bar.innerHTML = `
+        <div>${i > 0 ? `<button type="button" data-go="${ROUTES[i - 1].hash}" class="btn-secondary">← Previous</button>` : `<span style="color:#69839c;font-weight:700;font-size:0.82rem;">Page 1 of 4</span>`}</div>
+        <button type="button" data-go="${ROUTES[i].nextHash}" class="btn-primary">${ROUTES[i].nextText}</button>
+      `;
+                    bar.querySelectorAll("button[data-go]").forEach((b) => {
+                        b.addEventListener("click", () => showRoute(b.getAttribute("data-go")));
+                    });
+                    block.appendChild(bar);
+                });
+            }
+
+            function showRoute(targetHash, push = true) {
+                const { mainArea, children, blocks, topBars } = getStepBlocks();
+                addNextPrevButtons(blocks);
+
+                let idx = ROUTES.findIndex((r) => r.hash === targetHash);
+                if (idx < 0) idx = 0;
+
+                const activeHash = ROUTES[idx].hash;
+                const activeBlock = blocks[idx];
+
+                children.forEach((ch) => {
+                    const visible = ch === activeBlock || (idx === 0 && topBars.includes(ch));
+                    ch.classList.toggle("step-page-hidden", !visible);
+                    ch.classList.toggle("step-page-visible", visible);
+                });
+
+                document.querySelectorAll("[data-nav]").forEach((nav, nIdx) => {
+                    nav.classList.toggle("active", nIdx === idx);
+                });
+
+                if (push && window.location.hash !== activeHash) {
+                    history.pushState(null, "", activeHash);
+                }
+
+                smoothScrollTop(mainArea);
+            }
+
+            window.claimReadyShowRoute = showRoute;
+
+            document.addEventListener("click", function (e) {
+                const nav = e.target.closest("[data-nav]");
+                if (!nav) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                enterClaimReadyWorkspace();
+                const allNavs = Array.from(document.querySelectorAll("[data-nav]"));
+                const idx = allNavs.indexOf(nav);
+                showRoute(ROUTES[idx >= 0 ? idx : 0].hash);
+            }, true);
+
+            window.addEventListener("hashchange", () => {
+                if (appShell && !appShell.classList.contains("hidden")) {
+                    showRoute(window.location.hash || "#/patients", false);
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

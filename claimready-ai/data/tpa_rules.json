@@ -1,0 +1,267 @@
+{
+  "version": "1.0.0",
+  "description": "Pre-submission query prevention and claim compliance rulebook for Indian TPAs and IRDAI standards",
+  "mandatory_document_types": [
+    "discharge_summary",
+    "itemized_bill",
+    "diagnostic_report",
+    "id_card",
+    "policy_card"
+  ],
+  "global_rules": [
+    {
+      "rule_id": "RULE-DOC-001",
+      "name": "Mandatory Document Checklist",
+      "description": "All mandatory documents must be present in the claim packet before submission.",
+      "severity": "CRITICAL",
+      "required_documents": [
+        "discharge_summary",
+        "itemized_bill",
+        "diagnostic_report",
+        "id_card",
+        "policy_card"
+      ]
+    },
+    {
+      "rule_id": "RULE-BILL-001",
+      "name": "Pharmacy Itemized Breakup Trigger",
+      "description": "Cumulative pharmacy charges exceeding ₹5,000 require itemized batch-level drug breakup, prescription orders, and retail pharmacy invoices.",
+      "trigger_field": "pharmacy_total_charges",
+      "threshold_amount_inr": 5000,
+      "severity": "HIGH",
+      "action_required": "Attach itemized pharmacy bill with drug names, quantities, unit prices, batch numbers, and doctor prescriptions."
+    },
+    {
+      "rule_id": "RULE-STAY-001",
+      "name": "Inpatient Stay Duration Documentation Trigger",
+      "description": "Inpatient admissions with Length of Stay (LOS) exceeding 3 days mandate indoor case papers, nursing daily flowsheets, and physician progress notes.",
+      "trigger_field": "length_of_stay_days",
+      "threshold_days": 3,
+      "severity": "HIGH",
+      "action_required": "Attach complete indoor case papers, daily vital charting, and consultant progress notes."
+    },
+    {
+      "rule_id": "RULE-CLIN-001",
+      "name": "Discharge Summary Clinical Completeness",
+      "description": "Discharge summaries must document symptom onset duration, history of presenting illness, and chronic comorbidities to eliminate queries regarding pre-existing conditions.",
+      "mandatory_fields": [
+        "symptom_onset_duration",
+        "past_comorbidities",
+        "vitals_on_admission",
+        "course_in_hospital",
+        "condition_at_discharge"
+      ],
+      "severity": "HIGH",
+      "action_required": "Ensure the treating physician explicitly notes when symptoms began (duration in days/weeks) and lists known comorbidities (e.g., HTN, T2DM, CAD) or states 'Nil known comorbidities'."
+    },
+    {
+      "rule_id": "RULE-ID-001",
+      "name": "Demographic & Identity Consistency",
+      "description": "Patient Name, Age, and Gender must be consistent across Government ID (Aadhaar/Voter), Insurance Card, Discharge Summary, and Final Bill.",
+      "fuzzy_match_threshold": 85.0,
+      "age_tolerance_years": 1,
+      "severity": "CRITICAL",
+      "action_required": "Reconcile patient name discrepancies between KYC ID and hospital records, or attach a KYC name declaration affidavit."
+    },
+    {
+      "rule_id": "RULE-BILL-002",
+      "name": "Billed Diagnostic Report Corroboration",
+      "description": "Every billed laboratory or radiology investigation on the itemized bill must be accompanied by its corresponding signed test report.",
+      "severity": "CRITICAL",
+      "action_required": "Attach diagnostic test reports for every investigation billed on the final itemized hospital invoice."
+    }
+  ],
+  "disease_specific_rules": {
+    "J18.9": {
+      "diagnosis_name": "Community-Acquired Pneumonia / Pneumonia Unspecified",
+      "mandatory_diagnostic_reports": [
+        "Complete Blood Count (CBC)",
+        "Chest X-Ray (PA View) or HRCT Chest"
+      ],
+      "clinical_criteria": "Requires documented proof of acute pulmonary infection with elevated inflammatory markers (WBC count/CRP) and radiological evidence of consolidation or infiltrates.",
+      "query_risk_if_missing": "HIGH - Claim will face query or deduction for unverified respiratory infection and diagnostic charges."
+    },
+    "A90": {
+      "diagnosis_name": "Dengue Fever",
+      "mandatory_diagnostic_reports": [
+        "Dengue NS1 Antigen or IgM ELISA",
+        "Serial Complete Blood Count (CBC with Platelet Count)"
+      ],
+      "clinical_criteria": "Daily platelet counts required to justify hospitalization and transfusion protocols.",
+      "query_risk_if_missing": "HIGH"
+    },
+    "K35.80": {
+      "diagnosis_name": "Unspecified Acute Appendicitis",
+      "mandatory_diagnostic_reports": [
+        "USG Abdomen / Pelvis or CT Abdomen"
+      ],
+      "clinical_criteria": "Radiological confirmation (ultrasound or CT abdomen) required for appendicitis admission.",
+      "query_risk_if_missing": "CRITICAL"
+    },
+    "I20.0": {
+      "diagnosis_name": "Unstable Angina / Acute Coronary Syndrome",
+      "mandatory_diagnostic_reports": [
+        "Electrocardiogram (ECG)",
+        "Cardiac Biomarkers (Troponin-I or CPK-MB)",
+        "2D Echocardiogram"
+      ],
+      "clinical_criteria": "Documented ischemic changes and cardiac enzyme elevation.",
+      "query_risk_if_missing": "CRITICAL"
+    },
+    "E11.9": {
+      "diagnosis_name": "Type 2 Diabetes Mellitus with Complications",
+      "mandatory_diagnostic_reports": [
+        "Fasting / Post-Prandial Blood Glucose",
+        "HbA1c Report"
+      ],
+      "clinical_criteria": "Glycemic status corroboration to validate admission necessity.",
+      "query_risk_if_missing": "MEDIUM"
+    }
+  },
+  "tpas": {
+    "Medi Assist": {
+      "full_name": "Medi Assist Insurance TPA Pvt Ltd",
+      "strictness_rating": "STRICT",
+      "mandatory_documents": [
+        "discharge_summary",
+        "itemized_bill",
+        "diagnostic_report",
+        "id_card",
+        "policy_card"
+      ],
+      "specific_rules": [
+        {
+          "rule_id": "MA-001",
+          "name": "Respiratory Infection Radiology Mandate",
+          "description": "For ICD-10 J18.9 (Pneumonia), both CBC and Chest X-Ray/HRCT reports are strictly mandatory. Missing Chest X-Ray report triggers immediate query and billing disallowance.",
+          "applies_to_icd10": ["J18.9", "J18.0", "J15.9"],
+          "required_reports": ["Complete Blood Count (CBC)", "Chest X-Ray / HRCT"]
+        },
+        {
+          "rule_id": "MA-002",
+          "name": "Pharmacy Itemized Audit",
+          "description": "Pharmacy charges > ₹5,000 must have detailed line-item bill with batch numbers, expiry dates, and signed doctor prescriptions.",
+          "threshold_inr": 5000
+        },
+        {
+          "rule_id": "MA-003",
+          "name": "LOS > 3 Days Indoor Case Papers",
+          "description": "Hospitalization exceeding 3 days requires doctor progress notes and daily nursing flowsheets.",
+          "threshold_days": 3
+        },
+        {
+          "rule_id": "MA-004",
+          "name": "Zero Tolerance for Name Mismatch",
+          "description": "Patient name across KYC and Hospital bill must match with >= 90% confidence or require name discrepancy certificate."
+        }
+      ]
+    },
+    "Vidal Health": {
+      "full_name": "Vidal Health Insurance TPA Pvt Ltd",
+      "strictness_rating": "STRICT",
+      "mandatory_documents": [
+        "discharge_summary",
+        "itemized_bill",
+        "diagnostic_report",
+        "id_card",
+        "policy_card"
+      ],
+      "specific_rules": [
+        {
+          "rule_id": "VH-001",
+          "name": "Pharmacy Scrutiny Threshold",
+          "description": "Pharmacy charges > ₹4,000 trigger requirement for comprehensive drug utilization breakdown.",
+          "threshold_inr": 4000
+        },
+        {
+          "rule_id": "VH-002",
+          "name": "Symptom Duration & Comorbidity Documentation",
+          "description": "Discharge summary without explicit symptom onset duration and previous medical history is held for pre-existing disease investigation."
+        },
+        {
+          "rule_id": "VH-003",
+          "name": "Mandatory Laboratory Test Reports",
+          "description": "Every lab investigation billed on final invoice must have an uploaded signed pathology report."
+        },
+        {
+          "rule_id": "VH-004",
+          "name": "Extended Stay Medical Justification",
+          "description": "Stays > 3 days mandate treating doctor justification letter and indoor case notes."
+        }
+      ]
+    },
+    "MDIndia": {
+      "full_name": "MDIndia Health Insurance TPA Pvt Ltd",
+      "strictness_rating": "MODERATE_TO_STRICT",
+      "mandatory_documents": [
+        "discharge_summary",
+        "itemized_bill",
+        "diagnostic_report",
+        "id_card",
+        "policy_card"
+      ],
+      "specific_rules": [
+        {
+          "rule_id": "MDI-001",
+          "name": "Room Rent Proportionate Deduction Audit",
+          "description": "Room rent tariff must strictly adhere to policy room category capping (1% normal SI / 2% ICU SI). Excess billed triggers proportionate deduction."
+        },
+        {
+          "rule_id": "MDI-002",
+          "name": "Pharmacy Bill Threshold > ₹5,000",
+          "description": "Pharmacy bills above ₹5,000 must include dispensing register extract and batch verification.",
+          "threshold_inr": 5000
+        },
+        {
+          "rule_id": "MDI-003",
+          "name": "Inpatient Stays > 3 Days Documentation",
+          "description": "Day-wise clinical case sheets mandatory for stays over 3 days.",
+          "threshold_days": 3
+        },
+        {
+          "rule_id": "MDI-004",
+          "name": "Diagnostic Protocol for Pneumonia (J18.9)",
+          "description": "Mandates CBC and Chest X-Ray reports. Absence of Chest X-Ray report results in query rejection."
+        }
+      ]
+    },
+    "General IRDAI": {
+      "full_name": "Insurance Regulatory and Development Authority of India Baseline Guidelines",
+      "strictness_rating": "BASELINE",
+      "mandatory_documents": [
+        "discharge_summary",
+        "itemized_bill",
+        "diagnostic_report",
+        "id_card",
+        "policy_card"
+      ],
+      "specific_rules": [
+        {
+          "rule_id": "IRDAI-001",
+          "name": "Standardized Discharge Summary Minimum Content",
+          "description": "Discharge summary must contain: Date/time of admission & discharge, provisional & final diagnosis with ICD-10, presenting complaints with symptom onset duration, past medical & surgical history, physical examination on admission, summary of investigations, medical/surgical management, condition at discharge, and medication advice on discharge."
+        },
+        {
+          "rule_id": "IRDAI-002",
+          "name": "Standardized Itemized Hospital Billing",
+          "description": "Itemized bill must clearly separate Room & Nursing, Professional Fees, Diagnostic Investigations, Pharmacy & Consumables, and OT/Procedure Charges."
+        },
+        {
+          "rule_id": "IRDAI-003",
+          "name": "Corroboration of Medical Necessity",
+          "description": "All billed investigations and interventions must be corroborated by clinical findings and signed reports in the claim dossier."
+        },
+        {
+          "rule_id": "IRDAI-004",
+          "name": "Pharmacy > ₹5,000 Itemization Standard",
+          "description": "Pharmacy charges > ₹5,000 require complete itemized breakdown."
+        },
+        {
+          "rule_id": "IRDAI-005",
+          "name": "Extended Stay Justification (> 3 Days)",
+          "description": "Stays > 3 days require day-to-day progress documentation."
+        }
+      ]
+    }
+  }
+}

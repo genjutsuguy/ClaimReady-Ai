@@ -1,0 +1,1540 @@
+{
+  "version": "1.0.0",
+  "description": "Ground-truth error manifest for ClaimReady AI synthetic claim dossiers",
+  "total_cases": 26,
+  "categories_breakdown": {
+    "Hero Demo Multi-Defect": 1,
+    "Clean Claims": 5,
+    "Identity Discrepancies": 5,
+    "Missing Diagnostic Reports": 5,
+    "Thin Clinical Documentation": 5,
+    "Billing-Diagnosis Inconsistencies": 5
+  },
+  "cases": [
+    {
+      "case_id": "case_00_mr_sharma",
+      "folder": "data/synthetic_cases/case_00_mr_sharma",
+      "patient_name": "Rakesh Kumar Sharma",
+      "hospital_registered_name": "R.K. Sharma",
+      "age": 58,
+      "gender": "Male",
+      "tpa": "Medi Assist",
+      "diagnosis": "Community-Acquired Pneumonia",
+      "icd10": "J18.9",
+      "admission_date": "10-Nov-2024",
+      "discharge_date": "14-Nov-2024",
+      "stay_days": 4,
+      "total_billed_amount": 68400.0,
+      "pharmacy_amount": 10000.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "lab_cbc_report.pdf"
+      ],
+      "category": "Hero Demo Case (Multi-Defect)",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": true,
+          "policy_name": "Rakesh Kumar Sharma",
+          "discharge_name": "R.K. Sharma",
+          "details": "Name abbreviation mismatch between KYC/Policy (Rakesh Kumar Sharma) and Hospital Discharge/Bill (R.K. Sharma)."
+        },
+        "missing_diagnostic_reports": {
+          "flag": true,
+          "missing_tests": [
+            "Chest X-Ray PA View Digital"
+          ],
+          "details": "Chest X-Ray PA View (Rs. 1,200) billed on final invoice and mandated by Medi Assist for J18.9 Pneumonia, but corresponding radiology report PDF is missing."
+        },
+        "thin_discharge_summary": {
+          "flag": true,
+          "missing_fields": [
+            "symptom_onset_duration",
+            "past_comorbidities"
+          ],
+          "details": "Discharge summary omits symptom onset duration (how many days fever/cough lasted prior to admission) and lists comorbidities as 'Not recorded'."
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "mismatched_items": []
+        },
+        "los_over_3_days_query_risk": {
+          "flag": true,
+          "stay_days": 4,
+          "details": "Inpatient stay is 4 days (> 3 days threshold); triggers TPA requirement for indoor case papers and daily doctor progress notes."
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": true,
+          "pharmacy_amount": 10000.0,
+          "details": "Pharmacy charges total Rs. 10,000 (> Rs. 5,000 threshold); triggers requirement for batch-level itemized pharmacy bill and prescription charts."
+        },
+        "overall_risk_rating": "HIGH"
+      }
+    },
+    {
+      "case_id": "case_01",
+      "folder": "data/synthetic_cases/case_01",
+      "patient_name": "Anita Desai",
+      "hospital_registered_name": "Anita Desai",
+      "age": 32,
+      "gender": "Female",
+      "tpa": "Vidal Health",
+      "diagnosis": "Acute Appendicitis",
+      "icd10": "K35.80",
+      "admission_date": "04-Oct-2024",
+      "discharge_date": "06-Oct-2024",
+      "stay_days": 2,
+      "total_billed_amount": 52000.0,
+      "pharmacy_amount": 3800.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "lab_cbc_report.pdf",
+        "radiology_usg_report.pdf"
+      ],
+      "category": "Clean Claim",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Anita Desai",
+          "discharge_name": "Anita Desai",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3800.0,
+          "details": ""
+        },
+        "overall_risk_rating": "LOW"
+      }
+    },
+    {
+      "case_id": "case_02",
+      "folder": "data/synthetic_cases/case_02",
+      "patient_name": "Sunil Kumar Verma",
+      "hospital_registered_name": "Sunil Kumar Verma",
+      "age": 42,
+      "gender": "Male",
+      "tpa": "Medi Assist",
+      "diagnosis": "Dengue Fever with Thrombocytopenia",
+      "icd10": "A90",
+      "admission_date": "12-Oct-2024",
+      "discharge_date": "15-Oct-2024",
+      "stay_days": 3,
+      "total_billed_amount": 36500.0,
+      "pharmacy_amount": 3200.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "dengue_serology_report.pdf",
+        "serial_cbc_report.pdf"
+      ],
+      "category": "Clean Claim",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Sunil Kumar Verma",
+          "discharge_name": "Sunil Kumar Verma",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 3,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3200.0,
+          "details": ""
+        },
+        "overall_risk_rating": "LOW"
+      }
+    },
+    {
+      "case_id": "case_03",
+      "folder": "data/synthetic_cases/case_03",
+      "patient_name": "Pooja Ramesh Iyer",
+      "hospital_registered_name": "Pooja Ramesh Iyer",
+      "age": 27,
+      "gender": "Female",
+      "tpa": "MDIndia",
+      "diagnosis": "Acute Gastroenteritis with Moderate Dehydration",
+      "icd10": "A09",
+      "admission_date": "18-Oct-2024",
+      "discharge_date": "20-Oct-2024",
+      "stay_days": 2,
+      "total_billed_amount": 24800.0,
+      "pharmacy_amount": 2600.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "serum_electrolytes_report.pdf",
+        "stool_routine_report.pdf"
+      ],
+      "category": "Clean Claim",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Pooja Ramesh Iyer",
+          "discharge_name": "Pooja Ramesh Iyer",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2600.0,
+          "details": ""
+        },
+        "overall_risk_rating": "LOW"
+      }
+    },
+    {
+      "case_id": "case_04",
+      "folder": "data/synthetic_cases/case_04",
+      "patient_name": "Mohammad Rafiq Khan",
+      "hospital_registered_name": "Mohammad Rafiq Khan",
+      "age": 61,
+      "gender": "Male",
+      "tpa": "General IRDAI",
+      "diagnosis": "Type 2 Diabetes Mellitus with Cellulitis Left Foot",
+      "icd10": "E11.621",
+      "admission_date": "22-Oct-2024",
+      "discharge_date": "25-Oct-2024",
+      "stay_days": 3,
+      "total_billed_amount": 41200.0,
+      "pharmacy_amount": 4800.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "glycemic_profile_report.pdf",
+        "pus_culture_report.pdf"
+      ],
+      "category": "Clean Claim",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Mohammad Rafiq Khan",
+          "discharge_name": "Mohammad Rafiq Khan",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 3,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 4800.0,
+          "details": ""
+        },
+        "overall_risk_rating": "LOW"
+      }
+    },
+    {
+      "case_id": "case_05",
+      "folder": "data/synthetic_cases/case_05",
+      "patient_name": "Vikram Singh Rathore",
+      "hospital_registered_name": "Vikram Singh Rathore",
+      "age": 49,
+      "gender": "Male",
+      "tpa": "Medi Assist",
+      "diagnosis": "Right Inguinal Hernia (Reducible)",
+      "icd10": "K40.90",
+      "admission_date": "28-Oct-2024",
+      "discharge_date": "30-Oct-2024",
+      "stay_days": 2,
+      "total_billed_amount": 58000.0,
+      "pharmacy_amount": 2800.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "usg_groin_report.pdf"
+      ],
+      "category": "Clean Claim",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Vikram Singh Rathore",
+          "discharge_name": "Vikram Singh Rathore",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2800.0,
+          "details": ""
+        },
+        "overall_risk_rating": "LOW"
+      }
+    },
+    {
+      "case_id": "case_06",
+      "folder": "data/synthetic_cases/case_06",
+      "patient_name": "Suresh C. Patel",
+      "hospital_registered_name": "Suresh C. Patel",
+      "age": 47,
+      "gender": "Male",
+      "tpa": "Medi Assist",
+      "diagnosis": "Acute Bronchitis",
+      "icd10": "J20.9",
+      "admission_date": "01-Nov-2024",
+      "discharge_date": "03-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 26000.0,
+      "pharmacy_amount": 2900.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "cbc_report.pdf"
+      ],
+      "category": "Identity Discrepancy",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": true,
+          "policy_name": "Suresh Chandra Patel",
+          "discharge_name": "Suresh C. Patel",
+          "details": "Name on Policy is 'Suresh Chandra Patel' but Hospital Discharge and Bill use abbreviated 'Suresh C. Patel'."
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2900.0,
+          "details": ""
+        },
+        "overall_risk_rating": "MEDIUM"
+      }
+    },
+    {
+      "case_id": "case_07",
+      "folder": "data/synthetic_cases/case_07",
+      "patient_name": "Kavita Rao",
+      "hospital_registered_name": "Kavita Rao",
+      "age": 54,
+      "gender": "Female",
+      "tpa": "Vidal Health",
+      "diagnosis": "Severe Urinary Tract Infection (Pyelonephritis)",
+      "icd10": "N10",
+      "admission_date": "05-Nov-2024",
+      "discharge_date": "08-Nov-2024",
+      "stay_days": 3,
+      "total_billed_amount": 34000.0,
+      "pharmacy_amount": 3400.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "urine_culture_report.pdf"
+      ],
+      "category": "Identity Discrepancy",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": true,
+          "policy_name": "Kavita Rao",
+          "discharge_name": "Kavita Rao",
+          "details": "Age mismatch: KYC Aadhaar Card states age 45, whereas Hospital Discharge Summary states age 54 (9-year gap)."
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 3,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3400.0,
+          "details": ""
+        },
+        "overall_risk_rating": "HIGH"
+      }
+    },
+    {
+      "case_id": "case_08",
+      "folder": "data/synthetic_cases/case_08",
+      "patient_name": "Babulal Mukesh",
+      "hospital_registered_name": "Babulal Mukesh",
+      "age": 52,
+      "gender": "Male",
+      "tpa": "MDIndia",
+      "diagnosis": "Acute Peptic Ulcer with Gastritis",
+      "icd10": "K27.9",
+      "admission_date": "08-Nov-2024",
+      "discharge_date": "10-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 29000.0,
+      "pharmacy_amount": 2800.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "hpylori_report.pdf"
+      ],
+      "category": "Identity Discrepancy",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": true,
+          "policy_name": "Mukesh Babulal Shah",
+          "discharge_name": "Babulal Mukesh",
+          "details": "First/Middle/Last name permutation: Policy states 'Mukesh Babulal Shah', hospital admitted as 'Babulal Mukesh'."
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2800.0,
+          "details": ""
+        },
+        "overall_risk_rating": "HIGH"
+      }
+    },
+    {
+      "case_id": "case_09",
+      "folder": "data/synthetic_cases/case_09",
+      "patient_name": "Lakshmi Narayanan",
+      "hospital_registered_name": "Lakshmi Narayanan",
+      "age": 39,
+      "gender": "Female",
+      "tpa": "General IRDAI",
+      "diagnosis": "Ovarian Cyst Torsion",
+      "icd10": "N83.0",
+      "admission_date": "11-Nov-2024",
+      "discharge_date": "13-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 48000.0,
+      "pharmacy_amount": 3100.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "pelvic_usg_report.pdf"
+      ],
+      "category": "Identity Discrepancy",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": true,
+          "policy_name": "Lakshmi Narayanan",
+          "discharge_name": "Lakshmi Narayanan",
+          "details": "Gender mismatch: Policy record has Gender as 'Male', whereas patient hospitalized for gynecological procedure with Gender 'Female'."
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3100.0,
+          "details": ""
+        },
+        "overall_risk_rating": "HIGH"
+      }
+    },
+    {
+      "case_id": "case_10",
+      "folder": "data/synthetic_cases/case_10",
+      "patient_name": "Priyanka Chowdhary",
+      "hospital_registered_name": "Priyanka Chowdhary",
+      "age": 29,
+      "gender": "Female",
+      "tpa": "Medi Assist",
+      "diagnosis": "Acute Sinusitis with High Pyrexia",
+      "icd10": "J01.90",
+      "admission_date": "13-Nov-2024",
+      "discharge_date": "15-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 21500.0,
+      "pharmacy_amount": 2200.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "cbc_report.pdf"
+      ],
+      "category": "Identity Discrepancy",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": true,
+          "policy_name": "Priyanka Choudhary",
+          "discharge_name": "Priyanka Chowdhary",
+          "details": "Surname orthographic mismatch: 'Chowdhary' on hospital summary vs 'Choudhary' on Aadhaar KYC."
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2200.0,
+          "details": ""
+        },
+        "overall_risk_rating": "MEDIUM"
+      }
+    },
+    {
+      "case_id": "case_11",
+      "folder": "data/synthetic_cases/case_11",
+      "patient_name": "Harishankar Tiwari",
+      "hospital_registered_name": "Harishankar Tiwari",
+      "age": 62,
+      "gender": "Male",
+      "tpa": "Medi Assist",
+      "diagnosis": "Acute Coronary Syndrome - Unstable Angina",
+      "icd10": "I20.0",
+      "admission_date": "14-Nov-2024",
+      "discharge_date": "17-Nov-2024",
+      "stay_days": 3,
+      "total_billed_amount": 64000.0,
+      "pharmacy_amount": 4200.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "ecg_tracing_report.pdf"
+      ],
+      "category": "Missing Diagnostic Report",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Harishankar Tiwari",
+          "discharge_name": "Harishankar Tiwari",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": true,
+          "missing_tests": [
+            "Quantitative Troponin-I Cardiac Biomarker"
+          ],
+          "details": "Quantitative Troponin-I test billed at Rs. 3,500, but no diagnostic lab report PDF is included."
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 3,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 4200.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    },
+    {
+      "case_id": "case_12",
+      "folder": "data/synthetic_cases/case_12",
+      "patient_name": "Manju Bhargava",
+      "hospital_registered_name": "Manju Bhargava",
+      "age": 48,
+      "gender": "Female",
+      "tpa": "Vidal Health",
+      "diagnosis": "Acute Cholecystitis with Cholelithiasis",
+      "icd10": "K81.0",
+      "admission_date": "16-Nov-2024",
+      "discharge_date": "18-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 54000.0,
+      "pharmacy_amount": 3500.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "lft_report.pdf"
+      ],
+      "category": "Missing Diagnostic Report",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Manju Bhargava",
+          "discharge_name": "Manju Bhargava",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": true,
+          "missing_tests": [
+            "USG Whole Abdomen & Pelvis"
+          ],
+          "details": "USG Whole Abdomen (Rs. 2,200) billed on final invoice, but ultrasound radiology report PDF is missing."
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3500.0,
+          "details": ""
+        },
+        "overall_risk_rating": "HIGH"
+      }
+    },
+    {
+      "case_id": "case_13",
+      "folder": "data/synthetic_cases/case_13",
+      "patient_name": "Devendra Yadav",
+      "hospital_registered_name": "Devendra Yadav",
+      "age": 35,
+      "gender": "Male",
+      "tpa": "MDIndia",
+      "diagnosis": "Closed Head Injury - Cerebral Concussion",
+      "icd10": "S06.0",
+      "admission_date": "19-Nov-2024",
+      "discharge_date": "21-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 38000.0,
+      "pharmacy_amount": 3100.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "coagulation_profile.pdf"
+      ],
+      "category": "Missing Diagnostic Report",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Devendra Yadav",
+          "discharge_name": "Devendra Yadav",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": true,
+          "missing_tests": [
+            "NCCT Brain / Head Scan (Plain)"
+          ],
+          "details": "NCCT Head scan billed at Rs. 6,500 to rule out intracranial bleed, but the CT radiologist report PDF is missing."
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3100.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    },
+    {
+      "case_id": "case_14",
+      "folder": "data/synthetic_cases/case_14",
+      "patient_name": "Simran Kaur",
+      "hospital_registered_name": "Simran Kaur",
+      "age": 28,
+      "gender": "Female",
+      "tpa": "General IRDAI",
+      "diagnosis": "Right Knee Anterior Cruciate Ligament (ACL) Tear",
+      "icd10": "S83.5",
+      "admission_date": "21-Nov-2024",
+      "discharge_date": "23-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 62000.0,
+      "pharmacy_amount": 2800.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "preop_labs.pdf"
+      ],
+      "category": "Missing Diagnostic Report",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Simran Kaur",
+          "discharge_name": "Simran Kaur",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": true,
+          "missing_tests": [
+            "MRI Right Knee Joint Dedicated Protocol"
+          ],
+          "details": "MRI Knee Joint billed at Rs. 7,500 justifying ACL reconstruction is missing from the claim packet."
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2800.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    },
+    {
+      "case_id": "case_15",
+      "folder": "data/synthetic_cases/case_15",
+      "patient_name": "Gaurav Malhotra",
+      "hospital_registered_name": "Gaurav Malhotra",
+      "age": 44,
+      "gender": "Male",
+      "tpa": "Medi Assist",
+      "diagnosis": "Right Ureteric Calculus with Acute Renal Colic",
+      "icd10": "N20.1",
+      "admission_date": "24-Nov-2024",
+      "discharge_date": "26-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 49000.0,
+      "pharmacy_amount": 3200.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "rft_urine_report.pdf"
+      ],
+      "category": "Missing Diagnostic Report",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Gaurav Malhotra",
+          "discharge_name": "Gaurav Malhotra",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": true,
+          "missing_tests": [
+            "Non-Contrast CT (NCCT) KUB Region"
+          ],
+          "details": "NCCT KUB (Rs. 4,800) confirming calculus size and location is billed on the invoice but the PDF scan report is missing."
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3200.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    },
+    {
+      "case_id": "case_16",
+      "folder": "data/synthetic_cases/case_16",
+      "patient_name": "Nandini Sengupta",
+      "hospital_registered_name": "Nandini Sengupta",
+      "age": 51,
+      "gender": "Female",
+      "tpa": "Medi Assist",
+      "diagnosis": "Community-Acquired Pneumonia",
+      "icd10": "J18.9",
+      "admission_date": "26-Nov-2024",
+      "discharge_date": "29-Nov-2024",
+      "stay_days": 3,
+      "total_billed_amount": 42000.0,
+      "pharmacy_amount": 3800.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "cbc_report.pdf",
+        "chest_xray_report.pdf"
+      ],
+      "category": "Thin Clinical Documentation",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Nandini Sengupta",
+          "discharge_name": "Nandini Sengupta",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": true,
+          "missing_fields": [
+            "symptom_onset_duration",
+            "past_comorbidities"
+          ],
+          "details": "Discharge summary completely omits symptom onset duration and leaves comorbidities as 'Not specified'."
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 3,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3800.0,
+          "details": ""
+        },
+        "overall_risk_rating": "HIGH"
+      }
+    },
+    {
+      "case_id": "case_17",
+      "folder": "data/synthetic_cases/case_17",
+      "patient_name": "Ashok Kumar Aggarwal",
+      "hospital_registered_name": "Ashok Kumar Aggarwal",
+      "age": 66,
+      "gender": "Male",
+      "tpa": "Vidal Health",
+      "diagnosis": "Essential Hypertension with Hypertensive Urgency",
+      "icd10": "I10",
+      "admission_date": "28-Nov-2024",
+      "discharge_date": "30-Nov-2024",
+      "stay_days": 2,
+      "total_billed_amount": 27000.0,
+      "pharmacy_amount": 2600.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "cardiac_workup.pdf"
+      ],
+      "category": "Thin Clinical Documentation",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Ashok Kumar Aggarwal",
+          "discharge_name": "Ashok Kumar Aggarwal",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": true,
+          "missing_fields": [
+            "vitals_on_admission",
+            "symptom_onset_duration"
+          ],
+          "details": "Admission vitals documented merely as 'Stable' without numeric BP values to medically justify HDU admission."
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2600.0,
+          "details": ""
+        },
+        "overall_risk_rating": "HIGH"
+      }
+    },
+    {
+      "case_id": "case_18",
+      "folder": "data/synthetic_cases/case_18",
+      "patient_name": "Bhavna Trivedi",
+      "hospital_registered_name": "Bhavna Trivedi",
+      "age": 37,
+      "gender": "Female",
+      "tpa": "MDIndia",
+      "diagnosis": "Acute Viral Hepatitis (Unspecified)",
+      "icd10": "B19.9",
+      "admission_date": "01-Dec-2024",
+      "discharge_date": "04-Dec-2024",
+      "stay_days": 3,
+      "total_billed_amount": 32000.0,
+      "pharmacy_amount": 3100.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "viral_hepatitis_panel.pdf"
+      ],
+      "category": "Thin Clinical Documentation",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Bhavna Trivedi",
+          "discharge_name": "Bhavna Trivedi",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": true,
+          "missing_fields": [
+            "symptom_onset_duration"
+          ],
+          "details": "Duration of icterus and presenting symptoms omitted from clinical summary."
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 3,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3100.0,
+          "details": ""
+        },
+        "overall_risk_rating": "MEDIUM"
+      }
+    },
+    {
+      "case_id": "case_19",
+      "folder": "data/synthetic_cases/case_19",
+      "patient_name": "Kishore Chhabra",
+      "hospital_registered_name": "Kishore Chhabra",
+      "age": 59,
+      "gender": "Male",
+      "tpa": "General IRDAI",
+      "diagnosis": "Chronic Kidney Disease - Stage 3 with Fluid Overload",
+      "icd10": "N18.3",
+      "admission_date": "03-Dec-2024",
+      "discharge_date": "06-Dec-2024",
+      "stay_days": 3,
+      "total_billed_amount": 43500.0,
+      "pharmacy_amount": 4200.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "nephrology_labs.pdf"
+      ],
+      "category": "Thin Clinical Documentation",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Kishore Chhabra",
+          "discharge_name": "Kishore Chhabra",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": true,
+          "missing_fields": [
+            "past_comorbidities",
+            "symptom_onset_duration"
+          ],
+          "details": "Lacks chronicity duration, underlying etiology (Diabetic vs Hypertensive nephropathy), and baseline creatinine status."
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 3,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 4200.0,
+          "details": ""
+        },
+        "overall_risk_rating": "HIGH"
+      }
+    },
+    {
+      "case_id": "case_20",
+      "folder": "data/synthetic_cases/case_20",
+      "patient_name": "Farida Begum",
+      "hospital_registered_name": "Farida Begum",
+      "age": 46,
+      "gender": "Female",
+      "tpa": "Medi Assist",
+      "diagnosis": "Bronchial Asthma with Acute Exacerbation",
+      "icd10": "J45.901",
+      "admission_date": "05-Dec-2024",
+      "discharge_date": "07-Dec-2024",
+      "stay_days": 2,
+      "total_billed_amount": 28500.0,
+      "pharmacy_amount": 3500.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "abg_report.pdf"
+      ],
+      "category": "Thin Clinical Documentation",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Farida Begum",
+          "discharge_name": "Farida Begum",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": true,
+          "missing_fields": [
+            "symptom_onset_duration",
+            "trigger_factor"
+          ],
+          "details": "Lacks trigger factors, baseline PEFR/SpO2 readings, and history of past hospitalizations/ICU admissions."
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": false,
+          "incompatible_items": [],
+          "details": ""
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3500.0,
+          "details": ""
+        },
+        "overall_risk_rating": "MEDIUM"
+      }
+    },
+    {
+      "case_id": "case_21",
+      "folder": "data/synthetic_cases/case_21",
+      "patient_name": "Manish Gupta",
+      "hospital_registered_name": "Manish Gupta",
+      "age": 36,
+      "gender": "Male",
+      "tpa": "Medi Assist",
+      "diagnosis": "Acute Gastroenteritis with Dehydration",
+      "icd10": "A09",
+      "admission_date": "07-Dec-2024",
+      "discharge_date": "09-Dec-2024",
+      "stay_days": 2,
+      "total_billed_amount": 42000.0,
+      "pharmacy_amount": 2500.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "stool_electrolytes.pdf"
+      ],
+      "category": "Billing-Diagnosis Inconsistency",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Manish Gupta",
+          "discharge_name": "Manish Gupta",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": true,
+          "incompatible_items": [
+            "Ortho Arthroscopy Shaver Blade & Suture Anchor"
+          ],
+          "details": "Severe billing anomaly: Arthroscopy surgical hardware (Rs. 14,000) billed under medical admission for Acute Gastroenteritis (ICD-10 A09)."
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2500.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    },
+    {
+      "case_id": "case_22",
+      "folder": "data/synthetic_cases/case_22",
+      "patient_name": "Rajendra Prasad Joshi",
+      "hospital_registered_name": "Rajendra Prasad Joshi",
+      "age": 43,
+      "gender": "Male",
+      "tpa": "Vidal Health",
+      "diagnosis": "Pyrexia of Unknown Origin (PUO) / Viral Fever",
+      "icd10": "R50.9",
+      "admission_date": "09-Dec-2024",
+      "discharge_date": "12-Dec-2024",
+      "stay_days": 3,
+      "total_billed_amount": 68000.0,
+      "pharmacy_amount": 3200.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "fever_profile.pdf"
+      ],
+      "category": "Billing-Diagnosis Inconsistency",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Rajendra Prasad Joshi",
+          "discharge_name": "Rajendra Prasad Joshi",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": true,
+          "incompatible_items": [
+            "Cardiology Pacemaker Lead & Introducer Sheath"
+          ],
+          "details": "Major billing inconsistency: Cardiac Pacemaker hardware (Rs. 32,000) billed for Pyrexia of Unknown Origin (R50.9) with no cardiac diagnosis."
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 3,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3200.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    },
+    {
+      "case_id": "case_23",
+      "folder": "data/synthetic_cases/case_23",
+      "patient_name": "Shailaja Nambisan",
+      "hospital_registered_name": "Shailaja Nambisan",
+      "age": 67,
+      "gender": "Female",
+      "tpa": "MDIndia",
+      "diagnosis": "Senile Nuclear Cataract Right Eye",
+      "icd10": "H26.9",
+      "admission_date": "12-Dec-2024",
+      "discharge_date": "13-Dec-2024",
+      "stay_days": 1,
+      "total_billed_amount": 48500.0,
+      "pharmacy_amount": 1800.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "biometry_report.pdf"
+      ],
+      "category": "Billing-Diagnosis Inconsistency",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Shailaja Nambisan",
+          "discharge_name": "Shailaja Nambisan",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": true,
+          "incompatible_items": [
+            "Laparoscopic Trocar & Titanium Clip Applicator"
+          ],
+          "details": "Abdominal laparoscopic consumables (Rs. 18,500) billed under ophthalmic cataract surgery (H26.9)."
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 1,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 1800.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    },
+    {
+      "case_id": "case_24",
+      "folder": "data/synthetic_cases/case_24",
+      "patient_name": "Kailash Chand Saxena",
+      "hospital_registered_name": "Kailash Chand Saxena",
+      "age": 55,
+      "gender": "Male",
+      "tpa": "General IRDAI",
+      "diagnosis": "Acute Urinary Tract Infection (UTI)",
+      "icd10": "N39.0",
+      "admission_date": "14-Dec-2024",
+      "discharge_date": "16-Dec-2024",
+      "stay_days": 2,
+      "total_billed_amount": 47000.0,
+      "pharmacy_amount": 2800.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "urine_exam.pdf"
+      ],
+      "category": "Billing-Diagnosis Inconsistency",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Kailash Chand Saxena",
+          "discharge_name": "Kailash Chand Saxena",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": true,
+          "incompatible_items": [
+            "Orthopedic Dynamic Hip Screw (DHS) Plate & Barrel"
+          ],
+          "details": "Orthopedic trauma implant (DHS plate, Rs. 24,000) billed under medical admission for Urinary Tract Infection (N39.0)."
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 2800.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    },
+    {
+      "case_id": "case_25",
+      "folder": "data/synthetic_cases/case_25",
+      "patient_name": "Tanvi Bhatnagar",
+      "hospital_registered_name": "Tanvi Bhatnagar",
+      "age": 31,
+      "gender": "Female",
+      "tpa": "Medi Assist",
+      "diagnosis": "Acute Severe Migraine Headache",
+      "icd10": "G43.909",
+      "admission_date": "16-Dec-2024",
+      "discharge_date": "18-Dec-2024",
+      "stay_days": 2,
+      "total_billed_amount": 39000.0,
+      "pharmacy_amount": 3400.0,
+      "files": [
+        "policy_and_id.pdf",
+        "discharge_summary.pdf",
+        "itemized_bill.pdf",
+        "mri_brain_screening.pdf"
+      ],
+      "category": "Billing-Diagnosis Inconsistency",
+      "ground_truth_errors": {
+        "identity_mismatch": {
+          "flag": false,
+          "policy_name": "Tanvi Bhatnagar",
+          "discharge_name": "Tanvi Bhatnagar",
+          "details": ""
+        },
+        "missing_diagnostic_reports": {
+          "flag": false,
+          "missing_tests": [],
+          "details": ""
+        },
+        "thin_discharge_summary": {
+          "flag": false,
+          "missing_fields": [],
+          "details": ""
+        },
+        "billing_diagnosis_mismatch": {
+          "flag": true,
+          "incompatible_items": [
+            "Coronary Angiography Contrast Dye & Radial Sheath"
+          ],
+          "details": "Cardiac catheterization consumable (Rs. 16,000) billed for neurological admission of Acute Migraine (G43.909)."
+        },
+        "los_over_3_days_query_risk": {
+          "flag": false,
+          "stay_days": 2,
+          "details": ""
+        },
+        "pharmacy_over_5k_query_risk": {
+          "flag": false,
+          "pharmacy_amount": 3400.0,
+          "details": ""
+        },
+        "overall_risk_rating": "CRITICAL"
+      }
+    }
+  ]
+}
