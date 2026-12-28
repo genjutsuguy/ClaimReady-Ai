@@ -1,7 +1,7 @@
 # ClaimReady AI
 
 **Live Demo:** [https://claim-ready-ai.vercel.app](https://claim-ready-ai.vercel.app)  
-**Repository:** [https://github.com/Ashmitaman/ClaimReady-Ai](https://github.com/Ashmitaman/ClaimReady-Ai)
+
 
 ClaimReady AI is a full-stack health insurance claims audit prototype built for hospitals, insurers, and TPAs. It automates document intake, OCR extraction, privacy masking, rule-based compliance evaluation, ABDM NHCX FHIR export, and ReportLab PDF cover-sheet generation.
 
